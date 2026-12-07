@@ -20,7 +20,19 @@ def stream_stats(t) -> dict:
     Trường hợp biên: có ít hơn 2 mẫu thì ném ValueError.
     Ví dụ: t = [0, 0.1, 0.2, 0.5, 0.6] → rate_hz = 10, gaps = [[0.2, 0.3]].
     """
-    raise NotImplementedError("TODO CP1: stream_stats")
+    t = np.asarray(t, dtype=float)
+    if t.size < 2:
+        raise ValueError("Cần ít nhất hai timestamp")
+    dt = np.diff(t)
+    period = float(np.median(dt))
+    gaps = dt > 1.5 * period
+    return {
+        "n": t.size,
+        "rate_hz": 1.0 / period,
+        "period_ms_median": 1000.0 * period,
+        "jitter_ms_p95": 1000.0 * float(np.percentile(np.abs(dt - period), 95)),
+        "gaps": np.column_stack((t[:-1][gaps], dt[gaps])).tolist(),
+    }
 
 
 def sample_age(t_stream, t_query) -> np.ndarray:
@@ -29,7 +41,22 @@ def sample_age(t_stream, t_query) -> np.ndarray:
     Trả NaN nếu trước t_query chưa có mẫu nào. Mẫu có timestamp đúng bằng t_query có độ cũ 0.
     Ví dụ: t_stream = [0, 0.1, 0.2], t_query = [-0.05, 0.1, 0.27] → [nan, 0, 0.07].
     """
-    raise NotImplementedError("TODO CP1: sample_age")
+    t_stream = np.asarray(t_stream, dtype=float)
+    t_query = np.asarray(t_query, dtype=float)
+    indices = np.searchsorted(t_stream, t_query, side="right") - 1
+    available = indices >= 0
+    ages = np.full(t_query.shape, np.nan)
+    ages[available] = t_query[available] - t_stream[indices[available]]
+    return ages
+
+
+def _integrate_trapezoids(t, values, initial):
+    values = np.asarray(values, dtype=float)
+    integrated = np.empty_like(values)
+    integrated[:1] = initial
+    areas = 0.5 * (values[1:] + values[:-1]) * np.diff(t)
+    integrated[1:] = initial + np.cumsum(areas)
+    return integrated
 
 
 def integrate_gyro(t, w) -> np.ndarray:
@@ -37,7 +64,7 @@ def integrate_gyro(t, w) -> np.ndarray:
 
     Ví dụ: w = 0,01 rad/s không đổi trong 60 s → ψ cuối = 0,6 rad (slide 12).
     """
-    raise NotImplementedError("TODO CP1: integrate_gyro")
+    return _integrate_trapezoids(t, w, 0.0)
 
 
 def dead_reckon(t, a, v0: float = 0.0, p0: float = 0.0) -> np.ndarray:
@@ -45,7 +72,8 @@ def dead_reckon(t, a, v0: float = 0.0, p0: float = 0.0) -> np.ndarray:
 
     Ví dụ: a = 0,05 m/s² không đổi, v0 = 0, sau 30 s → p = 22,5 m (slide 13).
     """
-    raise NotImplementedError("TODO CP1: dead_reckon")
+    velocity = _integrate_trapezoids(t, a, v0)
+    return _integrate_trapezoids(t, velocity, p0)
 
 
 # ---------------------------------------------------------------- cho sẵn

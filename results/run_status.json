@@ -1,0 +1,32 @@
+{
+  "mshv": "2A202603951",
+  "status": {
+    "CP1": "ok",
+    "CP2": "ok",
+    "CP3": "ok",
+    "CP4": "ok",
+    "CP5": "ok"
+  },
+  "starter_sha256": {
+    "__init__.py": "8754b090e21a8198e5b31cacd53bcee3a65a0ff2e2ef552c547654eac282e226",
+    "camera.py": "e6b58832be6a7322269dd5ddf9fb3598f44cd5695cc0dac5277af761d5a0ee84",
+    "extrinsics.py": "0137700a82529f870a80832035ea9cf418eef9b3b586f1a9b3e7649267678542",
+    "frames.py": "183eb8dcfb597288c56224c8052c85d4a6a583d1f2fc8d031674bbc2674eae71",
+    "sensors.py": "fb3a4bdd1b76cd21f72467932b852960ea4cfcfd0a3ad09cf194f5652e465f8e",
+    "timing.py": "4779d2cad2f0e1c157288ca3136a1cacaddfeb7903f7b9ba1b423f80d1a6a23c"
+  },
+  "log": "data\\my_log",
+  "evidence_sha256": {
+    "cp1_sensors.json": "64b7ba72474620f7eb03ff83497dc247adc746e70266f811e674de772d22d2ec",
+    "cp2_camera.json": "f1ed95134b5682ba0a0eac658fc9c34fe477aeaee19ac4bae7173b68c9614d06",
+    "cp3_frames.json": "25b50034f42529e9803626616cc52901874fd216720216daed290f9f42347333",
+    "cp4_extrinsics.json": "02b4420ab3b678b1ff5fc1e1e889c5508cea5c93b2fd5cfee4f50ae8272e0d15",
+    "calib_corrected.json": "7f0e08761947808dd30e57af5a40adf7c7e071bf40242374aa260cd3a0c8e160",
+    "cp5_time.json": "12a16dc27c5c7e7a2ea43b5ec99d4988f207f6eade2916282112d1114b9e3d13",
+    "cp5_deskew.json": "6ea737fc3573229aa441f8efdca1b3c1c514087d28cba113b857a64a916075ae",
+    "fig_cp1_drift.png": "14f144961ebbfc1163d59dddaac548e5b574a3999df2738b85851bbc67e0a064",
+    "fig_cp4_du_vs_Z.png": "4cfe4ef58a31aaba7a429df21b011d0dff4a59e790ad47681c5cf32f629a47e4",
+    "fig_cp5_cost.png": "493e002d886e506f37265e9b68158db91e49d6e8b1ee554a6f3fa69de53cc4af",
+    "fig_cp5_deskew.png": "9a2d497f0ce21bea9bf8f8c34f02e69127bf880a2e69dec0463ccfcd33958cde"
+  }
+}
